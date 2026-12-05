@@ -37,6 +37,7 @@ class AccountStockVariationWizard(models.TransientModel):
             ('move_id.state', '=', 'posted'),
             ('display_type', '=', 'product'),
             ('product_id', '!=', False),
+            ('product_id.is_storable', '=', True),
             ('date', '>=', self.date_from),
             ('date', '<=', self.date_to),
         ]
